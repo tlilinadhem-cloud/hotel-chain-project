@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LuxStay — Chaîne Hôtelière</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ===================== NAVIGATION ===================== -->
+    <header class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">Lux<span>Stay</span></h1>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Accueil</a></li>
+                    <li><a href="#hotels">Hôtels</a></li>
+                    <li><a href="#search">Recherche</a></li>
+                    <li><a href="#favorites">Favoris <span id="favCount" class="badge">0</span></a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <button id="themeToggle" class="theme-btn" title="Changer le thème">🌙</button>
+        </div>
+    </header>
+
+    <!-- ===================== HERO ===================== -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2 class="hero-title">Bienvenue chez <span>LuxStay</span></h2>
+            <p class="hero-subtitle">Découvrez nos hôtels d'exception à travers le monde</p>
+            <a href="#hotels" class="btn-primary">Découvrir nos hôtels</a>
+        </div>
+    </section>
+
+    <!-- ===================== SEARCH / FILTERS ===================== -->
+    <section id="search" class="search-section">
+        <h2 class="section-title">Rechercher un hôtel</h2>
+
+        <div class="filters">
+            <input type="text" id="searchInput" placeholder="🔍 Nom de l'hôtel ou ville..." />
+            <select id="cityFilter">
+                <option value="">Toutes les villes</option>
+            </select>
+            <select id="sortSelect">
+                <option value="default">Trier par...</option>
+                <option value="price-asc">Prix croissant</option>
+                <option value="price-desc">Prix décroissant</option>
+                <option value="rating">Meilleure note</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- ===================== HOTELS LIST ===================== -->
+    <section id="hotels" class="hotels-section">
+        <h2 class="section-title">Nos hôtels</h2>
+
+        <div id="loader" class="loader">Chargement des hôtels...</div>
+
+        <div id="hotelsGrid" class="hotels-grid">
+            <!-- Les hôtels sont injectés dynamiquement par JS -->
+        </div>
+    </section>
+
+    <!-- ===================== FAVORITES ===================== -->
+    <section id="favorites" class="favorites-section">
+        <h2 class="section-title">Mes favoris</h2>
+        <div id="favoritesGrid" class="hotels-grid">
+            <p id="noFav" class="empty-msg">Aucun hôtel en favori pour l'instant.</p>
+        </div>
+    </section>
+
+    <!-- ===================== RESERVATION MODAL ===================== -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h3 id="modalTitle">Réserver une chambre</h3>
+            <form id="reservationForm">
+                <label>Nom complet
+                    <input type="text" id="resName" required />
+                </label>
+                <label>Email
+                    <input type="email" id="resEmail" required />
+                </label>
+                <label>Date d'arrivée
+                    <input type="date" id="resDate" required />
+                </label>
+                <label>Nombre de nuits
+                    <input type="number" id="resNights" min="1" value="1" required />
+                </label>
+                <button type="submit" class="btn-primary">Confirmer la réservation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================== CONTACT ===================== -->
+    <footer id="contact" class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>LuxStay</h3>
+                <p>L'excellence hôtelière à votre service.</p>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>📞 +33 1 23 45 67 89</p>
+                <p>✉ contact@luxstay.com</p>
+            </div>
+            <div>
+                <h4>Suivez-nous</h4>
+                <p>Facebook • Instagram • Twitter</p>
+            </div>
+        </div>
+        <p class="copyright">© 2026 LuxStay - Projet étudiant</p>
+    </footer>
+
+    <!-- Notification toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
